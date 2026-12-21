@@ -30,7 +30,8 @@ struct PhotosView: View {
                                 DangerButton(
                                     title: "Force Delete \(selection.count) Items - est. \(Fmt.bytes(selectedBytes))",
                                     isBusy: state.isDeleting,
-                                    isEnabled: !selection.isEmpty) {
+                                    isEnabled: !selection.isEmpty,
+                                    identifier: "photos.forceDelete") {
                                     showForceDeleteConfirm = true
                                 }
                                 StatusLine(text: state.deleteProgressText)
@@ -119,8 +120,8 @@ struct PhotosView: View {
                 SectionTitle(symbol: "chart.bar.fill", title: "Library Totals",
                              subtitle: "Last scan \(Fmt.date(photos.scannedAt)) - estimated sizes",
                              identifier: "photos.libraryTotals")
-                StatRow(label: "Photos", value: "\(photos.photoCount)")
-                StatRow(label: "Videos", value: "\(photos.videoCount)")
+                StatRow(label: "Photos", value: "\(photos.photoCount)", identifier: "photos.photoCount")
+                StatRow(label: "Videos", value: "\(photos.videoCount)", identifier: "photos.videoCount")
                 StatRow(label: "Estimated total", value: Fmt.exactBytes(photos.estimatedBytes))
                 if photos.limitedAccess {
                     Text("Limited access: totals cover only items you allowed this app to see.")
@@ -167,6 +168,7 @@ struct PhotosView: View {
                 HStack {
                     Text("Largest items (\(photos.largest.count))")
                         .font(.headline).foregroundStyle(.white)
+                        .accessibilityIdentifier("photos.largestHeader")
                     Spacer()
                     if !photos.largest.isEmpty {
                         Button(selectMode ? "Done" : "Select") {
@@ -175,6 +177,7 @@ struct PhotosView: View {
                         }
                         .font(.subheadline).fontWeight(.semibold)
                         .foregroundStyle(NekoTheme.accent)
+                        .accessibilityIdentifier("photos.selectToggle")
                     }
                 }
                 if selectMode && !photos.largest.isEmpty {
@@ -200,8 +203,9 @@ struct PhotosView: View {
                     Text("No photos or videos found (or none allowed under Limited access).")
                         .foregroundStyle(.white.opacity(0.7))
                 }
-                ForEach(photos.largest) { asset in
+                ForEach(Array(photos.largest.enumerated()), id: \.element.id) { index, asset in
                     assetRow(asset)
+                        .accessibilityIdentifier("photos.row.\(index)")
                     if asset.id != photos.largest.last?.id {
                         Divider().background(Color.white.opacity(0.10))
                     }

@@ -34,8 +34,10 @@ struct ReportView: View {
                                                     in: RoundedRectangle(cornerRadius: 14))
                                         .foregroundStyle(.white)
                                     }
+                                    .accessibilityIdentifier("report.share")
                                     GhostButton(title: copied ? "Copied to Clipboard" : "Copy to Clipboard",
-                                                symbol: copied ? "checkmark.circle.fill" : "doc.on.doc") {
+                                                symbol: copied ? "checkmark.circle.fill" : "doc.on.doc",
+                                                identifier: "report.copy") {
                                         UIPasteboard.general.string = reportText
                                         copied = true
                                     }

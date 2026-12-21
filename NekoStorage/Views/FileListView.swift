@@ -124,6 +124,7 @@ struct FileListView: View {
             .opacity(selectMode && !file.deletable ? 0.55 : 1)
         }
         .buttonStyle(.plain)
+        .accessibilityIdentifier("fileRow.\(file.name)")
     }
 }
 
@@ -138,7 +139,8 @@ struct FileDetailView: View {
                     VStack(spacing: 16) {
                         GlassCard {
                             VStack(alignment: .leading, spacing: 10) {
-                                SectionTitle(symbol: file.category.symbol, title: file.name)
+                                SectionTitle(symbol: file.category.symbol, title: file.name,
+                                             identifier: "fileDetail.title")
                                 StatRow(label: "Size", value: Fmt.exactBytes(file.size))
                                 StatRow(label: "Area", value: file.area)
                                 StatRow(label: "Category", value: file.category.rawValue)
@@ -158,7 +160,7 @@ struct FileDetailView: View {
                                     .textSelection(.enabled)
                             }
                         }
-                        PrimaryButton(title: "Done", symbol: "checkmark") { dismiss() }
+                        PrimaryButton(title: "Done", symbol: "checkmark", identifier: "fileDetail.done") { dismiss() }
                     }
                     .padding()
                 }

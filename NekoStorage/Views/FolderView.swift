@@ -40,7 +40,8 @@ struct FolderView: View {
                                 DangerButton(
                                     title: "Force Delete \(selection.count) Items - \(Fmt.bytes(selectedBytes))",
                                     isBusy: state.isDeleting,
-                                    isEnabled: !selection.isEmpty) {
+                                    isEnabled: !selection.isEmpty,
+                                    identifier: "folder.forceDelete") {
                                     showForceDeleteConfirm = true
                                 }
                                 StatusLine(text: state.deleteProgressText)
@@ -134,7 +135,8 @@ struct FolderView: View {
                 }
                 if state.rememberedFolderName != nil {
                     GhostButton(title: "Rescan Remembered Folder", symbol: "arrow.clockwise",
-                                isBusy: state.isScanningFolder) {
+                                isBusy: state.isScanningFolder,
+                                identifier: "folder.rescan") {
                         Task { await state.rescanRememberedFolder() }
                     }
                 }
@@ -155,7 +157,8 @@ struct FolderView: View {
             VStack(alignment: .leading, spacing: 12) {
                 SectionTitle(symbol: "externaldrive.fill", title: folder.folderName,
                              subtitle: folder.cancelled ? "Partial result - scan was cancelled"
-                                       : "Last scan \(Fmt.date(folder.scannedAt))")
+                                       : "Last scan \(Fmt.date(folder.scannedAt))",
+                             identifier: "folder.summary")
                 StatRow(label: "Total size", value: Fmt.exactBytes(folder.totalBytes))
                 StatRow(label: "Files", value: "\(folder.fileCount)")
                 StatRow(label: "Folders", value: "\(folder.folderCount)")
@@ -171,7 +174,8 @@ struct FolderView: View {
         GlassCard {
             VStack(alignment: .leading, spacing: 12) {
                 SectionTitle(symbol: "doc.on.doc", title: "Duplicate Candidates",
-                             subtitle: "Same name + same size - candidates only, not proven duplicates")
+                             subtitle: "Same name + same size - candidates only, not proven duplicates",
+                             identifier: "folder.duplicates")
                 if folder.duplicates.isEmpty {
                     Text("No duplicate candidates found in this folder.")
                         .foregroundStyle(.white.opacity(0.7))
@@ -199,6 +203,7 @@ struct FolderView: View {
                             .background(Color.white.opacity(0.12), in: Capsule())
                             .foregroundStyle(NekoTheme.accent)
                             .disabled(hashingGroupID != nil)
+                            .accessibilityIdentifier("folder.verifyDuplicates")
                         }
                         ForEach(group.files) { file in
                             Text(file.relativePath)
@@ -207,6 +212,7 @@ struct FolderView: View {
                         }
                         if let verdict = hashVerdicts[group.id] {
                             Text(verdict).font(.caption).foregroundStyle(.orange)
+                                .accessibilityIdentifier("folder.hashVerdict")
                         }
                     }
                     Divider().background(Color.white.opacity(0.10))

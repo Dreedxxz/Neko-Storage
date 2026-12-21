@@ -184,9 +184,12 @@ struct DeleteResultView: View {
                             VStack(alignment: .leading, spacing: 10) {
                                 SectionTitle(symbol: result.failures.isEmpty ? "checkmark.circle.fill" : "exclamationmark.triangle.fill",
                                              title: result.title)
-                                StatRow(label: "Deleted", value: "\(result.deletedCount) items")
-                                StatRow(label: "Space freed", value: Fmt.exactBytes(result.freedBytes))
-                                StatRow(label: "Failed", value: "\(result.failures.count) items")
+                                StatRow(label: "Deleted", value: "\(result.deletedCount) items",
+                                        identifier: "deleteResult.deleted")
+                                StatRow(label: "Space freed", value: Fmt.exactBytes(result.freedBytes),
+                                        identifier: "deleteResult.freed")
+                                StatRow(label: "Failed", value: "\(result.failures.count) items",
+                                        identifier: "deleteResult.failed")
                                 if !result.note.isEmpty {
                                     Text(result.note)
                                         .font(.caption).foregroundStyle(.orange)
@@ -208,7 +211,7 @@ struct DeleteResultView: View {
                                 }
                             }
                         }
-                        PrimaryButton(title: "Done", symbol: "checkmark") { dismiss() }
+                        PrimaryButton(title: "Done", symbol: "checkmark", identifier: "deleteResult.done") { dismiss() }
                     }
                     .padding()
                 }

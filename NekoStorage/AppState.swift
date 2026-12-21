@@ -48,6 +48,17 @@ final class AppState: ObservableObject {
 
     init() {
         restoreFolderBookmark()
+        #if DEBUG
+        // UI-test seeding only; compiled out of Release builds.
+        if TestSeed.isEnabled {
+            TestSeed.seedFiles()
+            TestSeed.seedPhotosIfRequested()
+            if CommandLine.arguments.contains("-nekoSeedFolder") {
+                folderURL = TestSeed.seededFolderURL
+                rememberedFolderName = TestSeed.seededFolderURL.lastPathComponent
+            }
+        }
+        #endif
     }
 
     // MARK: Device + dashboard

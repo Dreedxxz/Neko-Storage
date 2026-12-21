@@ -186,11 +186,13 @@ struct SandboxView: View {
                 }
                 HStack(spacing: 12) {
                     GhostButton(title: "Clear Caches", symbol: "tray.full",
-                                isBusy: state.isDeleting) {
+                                isBusy: state.isDeleting,
+                                identifier: "sandbox.clearCaches") {
                         showClearCachesConfirm = true
                     }
                     GhostButton(title: "Clear Temporary", symbol: "clock.arrow.circlepath",
-                                isBusy: state.isDeleting) {
+                                isBusy: state.isDeleting,
+                                identifier: "sandbox.clearTemporary") {
                         showClearTempConfirm = true
                     }
                 }
