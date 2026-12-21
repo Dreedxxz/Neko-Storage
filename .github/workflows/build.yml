@@ -84,6 +84,13 @@ jobs:
           xcrun simctl boot "$SIM_UDID" || true
           xcrun simctl bootstatus "$SIM_UDID" -b || true
 
+      - name: Start simulator screen recording
+        run: |
+          xcrun simctl io "$SIM_UDID" recordVideo --codec=h264 --force NekoStorage_Test_Recording.mp4 &
+          echo $! > /tmp/record.pid
+          sleep 2
+          echo "Recording started, pid $(cat /tmp/record.pid)"
+
       - name: Run UI tests on iPad simulator
         timeout-minutes: 30
         run: |
@@ -96,6 +103,15 @@ jobs:
             -resultBundlePath TestResults.xcresult \
             2>&1 | tee xcodebuild-test.log
           exit ${PIPESTATUS[0]}
+
+      - name: Stop simulator screen recording
+        if: always()
+        run: |
+          if [ -f /tmp/record.pid ]; then
+            kill -INT "$(cat /tmp/record.pid)" || true
+            sleep 5
+          fi
+          ls -lh NekoStorage_Test_Recording.mp4 || echo "No recording file"
 
       - name: Capture simulator screenshots of the running app
         if: always()
@@ -129,6 +145,7 @@ jobs:
             TestResults.xcresult
             xcodebuild-test.log
             screenshots/*.png
+            NekoStorage_Test_Recording.mp4
 
       # ---- Device build + IPA packaging (only reached if tests passed) ----
       - name: Build unsigned (Release, iphoneos, arm64)
@@ -174,6 +191,7 @@ jobs:
           body_path: RELEASE_NOTES.md
           files: |
             NekoStorage_v1.0.0.ipa
-            NekoStorage_v1.0.ipa.sha256
+            NekoStorage_v1.0.0.ipa.sha256
+            NekoStorage_Test_Recording.mp4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
