@@ -10,9 +10,9 @@ permissions:
 
 jobs:
   build:
-    name: Build NekoStorage_v1.0.0.ipa
+    name: Build NekoStorage_v1.0.1.ipa
     timeout-minutes: 60
-    runs-on: macos-14
+    runs-on: macos-15
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -22,7 +22,7 @@ jobs:
 
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '16.2'
+          xcode-version: '16.4'
 
       - name: Materialize app icon from base64
         run: base64 -D -i assets-b64/AppIcon1024.png.b64 > NekoStorage/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png
@@ -197,17 +197,17 @@ jobs:
           rm -rf Payload
           mkdir Payload
           cp -R "$APP_PATH" Payload/
-          zip -r NekoStorage_v1.0.0.ipa Payload
-          shasum -a 256 NekoStorage_v1.0.0.ipa | tee NekoStorage_v1.0.0.ipa.sha256
-          ls -lh NekoStorage_v1.0.0.ipa NekoStorage_v1.0.0.ipa.sha256
+          zip -r NekoStorage_v1.0.1.ipa Payload
+          shasum -a 256 NekoStorage_v1.0.1.ipa | tee NekoStorage_v1.0.1.ipa.sha256
+          ls -lh NekoStorage_v1.0.1.ipa NekoStorage_v1.0.1.ipa.sha256
 
       - name: Upload build artifact
         uses: actions/upload-artifact@v7
         with:
-          name: NekoStorage_v1.0.0.ipa
+          name: NekoStorage_v1.0.1.ipa
           path: |
-            NekoStorage_v1.0.0.ipa
-            NekoStorage_v1.0.0.ipa.sha256
+            NekoStorage_v1.0.1.ipa
+            NekoStorage_v1.0.1.ipa.sha256
 
       - name: Publish GitHub release
         if: github.ref == 'refs/heads/main'
@@ -218,8 +218,8 @@ jobs:
           fail_on_unmatched_files: true
           body_path: RELEASE_NOTES.md
           files: |
-            NekoStorage_v1.0.0.ipa
-            NekoStorage_v1.0.0.ipa.sha256
+            NekoStorage_v1.0.1.ipa
+            NekoStorage_v1.0.1.ipa.sha256
             NekoStorage_Test_Recording.mp4
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
