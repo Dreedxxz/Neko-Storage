@@ -122,7 +122,7 @@ jobs:
           exit ${PIPESTATUS[0]}
 
       - name: Show test failures in log
-          if: failure()
+        if: failure()
         run: grep -E "error:|XCTAssert|Test Case.*(failed|passed)|TEST (FAILED|SUCCEEDED)|Executed [0-9]+ test" xcodebuild-test.log | head -100 || true
       - name: Stop simulator screen recording
         if: always()
