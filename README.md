@@ -117,9 +117,13 @@ storage tool; no third-party assets, names, or logos are used.
 
 Every push runs XCUITests on an iPad simulator in GitHub Actions **before**
 the IPA is packaged. If any test fails, the build fails and no IPA/release
-is published. Tests cover: launch + Dashboard device storage, all five tabs,
-Sandbox scan completion, Force Delete entry points (verified, never
-confirmed - nothing is deleted in tests), report generation, and the Photos
-permission flow. Test results (`TestResults.xcresult`), the test log, and
-simulator screenshots of every tab are uploaded as the
-`neko-storage-test-results` artifact on every run.
+is published. Tests cover every function end to end on seeded test data
+(DEBUG-only seed hook, compiled out of Release builds): Dashboard rescan,
+all five tabs, rotation, Sandbox scan + file detail, actual Force Delete,
+Force Clear All, Clear Caches/Temporary, the system folder picker, seeded
+folder scan with duplicate candidates + SHA-256 verification + actual
+folder Force Delete, Photos permission/scan + actual Photos Force Delete,
+and report generation + copy + share sheet. The simulator screen is
+recorded during the tests; the test log, screenshots, and recording are
+uploaded as the `neko-storage-test-results` artifact on every run, and the
+recording is attached to the release.
