@@ -337,7 +337,7 @@ final class AppState: ObservableObject {
         var lines: [String] = []
         lines.append("NEKO STORAGE REPORT")
         lines.append("Generated: \(Fmt.date(Date()))")
-        lines.append("App: Neko Storage 1.0.0 (dev.dreedxxz.nekostorage)")
+        lines.append("App: Neko Storage 1.0.1 (dev.dreedxxz.nekostorage)")
         lines.append("")
         lines.append("== DEVICE ==")
         lines.append("Total capacity: \(Fmt.exactBytes(device.totalCapacity))")

@@ -5,6 +5,7 @@ struct ReportView: View {
     @EnvironmentObject var state: AppState
     @State private var reportText = ""
     @State private var copied = false
+    @State private var showShare = false
 
     var body: some View {
         NavigationStack {
@@ -23,7 +24,11 @@ struct ReportView: View {
                                     copied = false
                                 }
                                 if !reportText.isEmpty {
-                                    ShareLink(item: reportText) {
+                                    // UIActivityViewController in a sheet: ShareLink's
+                                    // popover has no anchor on iPad and may not present.
+                                    Button {
+                                        showShare = true
+                                    } label: {
                                         HStack(spacing: 8) {
                                             Image(systemName: "square.and.arrow.up")
                                             Text("Share Report").fontWeight(.semibold)
@@ -67,7 +72,7 @@ struct ReportView: View {
                                      + "Settings > General > iPad Storage. Remove another app: long-press its icon > "
                                      + "Remove App > Delete App, or Settings > General > iPad Storage > app > Delete App.")
                                     .font(.subheadline).foregroundStyle(.white.opacity(0.9))
-                                Text("Neko Storage 1.0.0 - dev.dreedxxz.nekostorage")
+                                Text("Neko Storage 1.0.1 - dev.dreedxxz.nekostorage")
                                     .font(.caption).foregroundStyle(.white.opacity(0.55))
                             }
                         }
@@ -77,6 +82,20 @@ struct ReportView: View {
                 }
             }
             .navigationTitle("Report")
+            .sheet(isPresented: $showShare) {
+                ActivityView(items: [reportText])
+                    .presentationDetents([.medium, .large])
+            }
         }
     }
+}
+
+struct ActivityView: UIViewControllerRepresentable {
+    let items: [Any]
+
+    func makeUIViewController(context: Context) -> UIActivityViewController {
+        UIActivityViewController(activityItems: items, applicationActivities: nil)
+    }
+
+    func updateUIViewController(_ controller: UIActivityViewController, context: Context) {}
 }

@@ -1,4 +1,4 @@
-# Neko Storage v1.0.0
+# Neko Storage v1.0.1
 
 Storage analyzer for iPad (also iPhone), iOS 17+. See exactly what iOS allows
 an app to measure: device totals, this app's own sandbox, any folder you pick
@@ -24,4 +24,4 @@ Install: import the IPA as a guest app in Neko Loader, or sideload standalone
 with SideStore. As a Neko Loader guest it scans only its own guest container;
 standalone it scans its own sandbox. Neither can see other apps — that is the
 iOS sandbox. The IPA is unsigned; your sideloader signs it on install.
-Verify the download with `NekoStorage_v1.0.0.ipa.sha256`.
+Verify the download with `NekoStorage_v1.0.1.ipa.sha256`.

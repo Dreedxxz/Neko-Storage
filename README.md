@@ -6,7 +6,7 @@ pick in Files, and your photo library. With **Force Delete** multi-select batch
 deletion everywhere iOS allows it.
 
 - Bundle ID: `dev.dreedxxz.nekostorage`
-- Version: 1.0.0 (1)
+- Version: 1.0.1 (1)
 - Requires: iOS 17.0 or later
 - No network code, no analytics, no accounts. Everything is measured on-device.
 
@@ -31,7 +31,7 @@ or Settings > General > iPad Storage > app > Delete App.
 
 ## Install
 
-Download `NekoStorage_v1.0.0.ipa` from the GitHub release, then install it one
+Download `NekoStorage_v1.0.1.ipa` from the GitHub release, then install it one
 of two ways:
 
 1. **As a guest app inside Neko Loader** — import the IPA in Neko Loader.
@@ -104,8 +104,8 @@ expires in 7 days and needs refresh like any sideloaded app.
 
 The IPA is built by GitHub Actions on a macOS runner (`.github/workflows/build.yml`):
 XcodeGen generates the project from `project.yml`, `xcodebuild` builds unsigned
-for iphoneos/arm64, and the `.app` is packaged as `NekoStorage_v1.0.0.ipa` with
-a SHA-256 checksum, uploaded as a build artifact and attached to the `v1.0.0`
+for iphoneos/arm64, and the `.app` is packaged as `NekoStorage_v1.0.1.ipa` with
+a SHA-256 checksum, uploaded as a build artifact and attached to the `v1.0.1`
 GitHub release. The IPA is unsigned; your sideloader signs it on install.
 
 ## License
