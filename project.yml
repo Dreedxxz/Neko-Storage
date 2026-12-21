@@ -1,0 +1,76 @@
+name: NekoStorage
+options:
+  bundleIdPrefix: dev.dreedxxz
+  deploymentTarget:
+    iOS: "17.0"
+  createIntermediateGroups: true
+settings:
+  base:
+    SWIFT_VERSION: "5.0"
+    MARKETING_VERSION: "1.0.0"
+    CURRENT_PROJECT_VERSION: "1"
+targets:
+  NekoStorage:
+    type: application
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NekoStorage
+    info:
+      path: NekoStorage/Info.plist
+      properties:
+        CFBundleDisplayName: Neko Storage
+        CFBundleName: NekoStorage
+        UILaunchScreen: {}
+        UIRequiresFullScreen: false
+        UISupportedInterfaceOrientations:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        UISupportedInterfaceOrientations~ipad:
+          - UIInterfaceOrientationPortrait
+          - UIInterfaceOrientationPortraitUpsideDown
+          - UIInterfaceOrientationLandscapeLeft
+          - UIInterfaceOrientationLandscapeRight
+        NSPhotoLibraryUsageDescription: "Neko Storage measures your photo library size on this device and, only when you select items and tap Force Delete, deletes those items through the system Photos prompt. Nothing is uploaded."
+        UIFileSharingEnabled: true
+        LSSupportsOpeningDocumentsInPlace: true
+        ITSAppUsesNonExemptEncryption: false
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dreedxxz.nekostorage
+        PRODUCT_NAME: NekoStorage
+        TARGETED_DEVICE_FAMILY: "1,2"
+        ASSETCATALOG_COMPILER_APPICON_NAME: AppIcon
+        GENERATE_INFOPLIST_FILE: NO
+        ENABLE_PREVIEWS: NO
+        SWIFT_EMIT_LOC_STRINGS: NO
+  NekoStorageUITests:
+    type: bundle.ui-testing
+    platform: iOS
+    deploymentTarget: "17.0"
+    sources:
+      - path: NekoStorageUITests
+    dependencies:
+      - target: NekoStorage
+    settings:
+      base:
+        PRODUCT_BUNDLE_IDENTIFIER: dev.dreedxxz.nekostorage.uitests
+        PRODUCT_NAME: NekoStorageUITests
+        TARGETED_DEVICE_FAMILY: "1,2"
+        GENERATE_INFOPLIST_FILE: YES
+        SWIFT_EMIT_LOC_STRINGS: NO
+schemes:
+  NekoStorage:
+    build:
+      targets:
+        NekoStorage: all
+        NekoStorageUITests: [test]
+    test:
+      config: Debug
+      targets:
+        - NekoStorageUITests
+    run:
+      config: Debug
+    archive:
+      config: Release
