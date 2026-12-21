@@ -10,6 +10,9 @@ final class NekoStorageUITests: XCTestCase {
 
     override func setUpWithError() throws {
         continueAfterFailure = false
+        // Bound every test so one wedged screen fails fast instead of
+        // eating the whole CI step timeout (runs #1/#2 hung >30 min).
+        executionTimeAllowance = 180
         app = XCUIApplication()
 
         // Photos permission alert can appear when Scan Photos is tapped.
