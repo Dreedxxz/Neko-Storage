@@ -12,7 +12,7 @@ jobs:
   build:
     name: Build NekoStorage_v1.0.0.ipa
     timeout-minutes: 60
-    runs-on: macos-15
+    runs-on: macos-14
     steps:
       - name: Checkout
         uses: actions/checkout@v6
@@ -22,7 +22,7 @@ jobs:
 
       - uses: maxim-lobanov/setup-xcode@v1
         with:
-          xcode-version: '16.4'
+          xcode-version: '16.2'
 
       - name: Materialize app icon from base64
         run: base64 -D -i assets-b64/AppIcon1024.png.b64 > NekoStorage/Assets.xcassets/AppIcon.appiconset/AppIcon1024.png
@@ -121,6 +121,9 @@ jobs:
             2>&1 | tee xcodebuild-test.log
           exit ${PIPESTATUS[0]}
 
+      - name: Show test failures in log
+          if: failure()
+        run: grep -E "error:|XCTAssert|Test Case.*(failed|passed)|TEST (FAILED|SUCCEEDED)|Executed [0-9]+ test" xcodebuild-test.log | head -100 || true
       - name: Stop simulator screen recording
         if: always()
         timeout-minutes: 2
