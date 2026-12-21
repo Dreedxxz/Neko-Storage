@@ -70,14 +70,13 @@ enum TestSeed {
     /// Seeds two generated images into the Photos library (once per install).
     /// Only when "-nekoSeedPhotos" is passed, so the permission prompt only
     /// appears in the Photos test.
-    static func seedPhotosIfRequested() {
+    static func seedPhotosIfRequested() async {
         guard CommandLine.arguments.contains("-nekoSeedPhotos") else { return }
         let markerKey = "nekoStorage.testSeedPhotosDone"
         guard !UserDefaults.standard.bool(forKey: markerKey) else { return }
-        Task {
-            let status = await PhotosEngine.requestAuthorization()
-            guard status == .authorized || status == .limited else { return }
-            do {
+        let status = await PhotosEngine.requestAuthorization()
+        guard status == .authorized || status == .limited else { return }
+        do {
                 try await PHPhotoLibrary.shared().performChanges {
                     for (index, color) in [UIColor.systemCyan, UIColor.systemPurple].enumerated() {
                         let image = makeImage(color: color, label: "NekoSeed \(index + 1)")
@@ -87,10 +86,9 @@ enum TestSeed {
                         }
                     }
                 }
-                UserDefaults.standard.set(true, forKey: markerKey)
-            } catch {
-                // Seeding failed; the Photos test will report what it sees.
-            }
+            UserDefaults.standard.set(true, forKey: markerKey)
+        } catch {
+            // Seeding failed; the Photos test will report what it sees.
         }
     }
 

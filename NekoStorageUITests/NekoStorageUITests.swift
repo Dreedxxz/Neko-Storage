@@ -77,16 +77,20 @@ final class NekoStorageUITests: XCTestCase {
 
     /// Swipe until the element is hittable, searching down first then up.
     @discardableResult
-    private func scrollUntilHittable(_ el: XCUIElement, maxSwipes: Int = 12) -> Bool {
-        var swipes = 0
-        while !el.isHittable && swipes < maxSwipes {
-            app.swipeUp()
-            swipes += 1
+    private func scrollUntilHittable(_ el: XCUIElement, maxSwipes: Int = 16) -> Bool {
+        if el.isHittable { return true }
+        for _ in 0..<maxSwipes {
+            // Short drags so the target is not skipped past between checks.
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72))
+                .press(forDuration: 0.05,
+                       thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.38)))
+            if el.isHittable { return true }
         }
-        swipes = 0
-        while !el.isHittable && swipes < maxSwipes {
-            app.swipeDown()
-            swipes += 1
+        for _ in 0..<maxSwipes {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.38))
+                .press(forDuration: 0.05,
+                       thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.72)))
+            if el.isHittable { return true }
         }
         return el.isHittable
     }
@@ -117,7 +121,15 @@ final class NekoStorageUITests: XCTestCase {
         let query = app.buttons.matching(NSPredicate(format: "label == %@", label))
         let deadline = Date().addingTimeInterval(timeout)
         while Date() < deadline {
-            let hittable = query.allElementsBoundByIndex.filter { $0.isHittable }
+            // Prefer a button inside a presented sheet/alert (the dialog)
+            // over a same-label card button behind it.
+            let scoped = app.sheets.buttons.matching(NSPredicate(format: "label == %@", label))
+                .allElementsBoundByIndex.filter { $0.isHittable }
+                + app.alerts.buttons.matching(NSPredicate(format: "label == %@", label))
+                .allElementsBoundByIndex.filter { $0.isHittable }
+            let hittable = scoped.isEmpty
+                ? query.allElementsBoundByIndex.filter { $0.isHittable }
+                : scoped
             if let button = hittable.last {
                 // Give the dialog animation a beat so the tap lands on it.
                 Thread.sleep(forTimeInterval: 0.6)
@@ -452,6 +464,14 @@ final class NekoStorageUITests: XCTestCase {
                 let inApp = app.alerts.buttons[label].firstMatch
                 if inApp.exists && inApp.isHittable {
                     inApp.tap()
+                    tappedSystemDelete = true
+                    break
+                }
+                let plain = app.buttons.matching(
+                    NSPredicate(format: "label == %@", label)).allElementsBoundByIndex
+                    .filter { $0.isHittable }
+                if let button = plain.last {
+                    button.tap()
                     tappedSystemDelete = true
                     break
                 }

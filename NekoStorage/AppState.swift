@@ -52,7 +52,6 @@ final class AppState: ObservableObject {
         // UI-test seeding only; compiled out of Release builds.
         if TestSeed.isEnabled {
             TestSeed.seedFiles()
-            TestSeed.seedPhotosIfRequested()
             if CommandLine.arguments.contains("-nekoSeedFolder") {
                 folderURL = TestSeed.seededFolderURL
                 rememberedFolderName = TestSeed.seededFolderURL.lastPathComponent
@@ -186,6 +185,11 @@ final class AppState: ObservableObject {
             photosStatus = ""
             return
         }
+        #if DEBUG
+        // UI tests: seed Photos deterministically after authorization,
+        // before scanning, so seeded items are in this scan's results.
+        if TestSeed.isEnabled { await TestSeed.seedPhotosIfRequested() }
+        #endif
         isScanningPhotos = true
         photosStatus = ""
         photosProgress = "Scanning photo library (estimated sizes)..."
