@@ -519,26 +519,48 @@ final class NekoStorageUITests: XCTestCase {
         XCTAssertTrue(copyButton.label.contains("Copied"),
                       "Copy button never showed copied state. Label: \(copyButton.label)")
 
-        // Share sheet appears, then dismiss it.
+        // Share sheet appears, then dismiss it. Detection is broad: the
+        // sheet container identifier, a system sheet, or any activity
+        // button that only exists inside UIActivityViewController.
         scrollToAndTap("report.share")
-        let shareDeadline = Date().addingTimeInterval(15)
-        var shareVisible = false
-        while Date() < shareDeadline {
-            let copyActivity = app.buttons.matching(
-                NSPredicate(format: "label CONTAINS %@", "Copy")).firstMatch
-            if app.sheets.firstMatch.exists || copyActivity.exists {
-                shareVisible = true
-                break
+        let activityLabels = ["Copy", "Save to Files", "AirDrop", "Print",
+                              "Add to Reading List", "Markup"]
+        func shareSheetVisible() -> Bool {
+            if element("report.shareSheet").exists { return true }
+            if app.sheets.firstMatch.exists { return true }
+            for label in activityLabels {
+                let button = app.buttons.matching(
+                    NSPredicate(format: "label CONTAINS %@", label)).firstMatch
+                if button.exists && button.isHittable { return true }
             }
-            Thread.sleep(forTimeInterval: 0.5)
+            return false
+        }
+        var shareVisible = false
+        for attempt in 0..<2 {
+            let shareDeadline = Date().addingTimeInterval(15)
+            while Date() < shareDeadline {
+                if shareSheetVisible() { shareVisible = true; break }
+                Thread.sleep(forTimeInterval: 0.5)
+            }
+            if shareVisible { break }
+            if attempt == 0 {
+                // First tap may have landed during scroll settling; retry once.
+                scrollToAndTap("report.share")
+            }
         }
         XCTAssertTrue(shareVisible, "Share sheet did not appear")
         attachScreenshot("report-share-sheet")
         // Dismiss: tap outside the popover/sheet, fall back to swipe down.
         app.coordinate(withNormalizedOffset: CGVector(dx: 0.08, dy: 0.08)).tap()
         Thread.sleep(forTimeInterval: 1)
-        if app.sheets.firstMatch.exists {
+        if app.sheets.firstMatch.exists || element("report.shareSheet").exists {
             app.swipeDown()
+            Thread.sleep(forTimeInterval: 1)
+        }
+        if element("report.shareSheet").exists {
+            app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.15))
+                .press(forDuration: 0.05,
+                       thenDragTo: app.coordinate(withNormalizedOffset: CGVector(dx: 0.5, dy: 0.95)))
             Thread.sleep(forTimeInterval: 1)
         }
         waitFor("report.generate", timeout: 15)

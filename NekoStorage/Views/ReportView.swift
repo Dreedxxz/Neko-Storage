@@ -84,7 +84,8 @@ struct ReportView: View {
             .navigationTitle("Report")
             .sheet(isPresented: $showShare) {
                 ActivityView(items: [reportText])
-                    .presentationDetents([.medium, .large])
+                    .ignoresSafeArea()
+                    .accessibilityIdentifier("report.shareSheet")
             }
         }
     }
