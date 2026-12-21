@@ -25,3 +25,5 @@ with SideStore. As a Neko Loader guest it scans only its own guest container;
 standalone it scans its own sandbox. Neither can see other apps — that is the
 iOS sandbox. The IPA is unsigned; your sideloader signs it on install.
 Verify the download with `NekoStorage_v1.0.1.ipa.sha256`.
+
+Share sheet now presents reliably on iPad (UIActivityViewController sheet).
