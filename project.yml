@@ -21,6 +21,8 @@ targets:
       properties:
         CFBundleDisplayName: Neko Storage
         CFBundleName: NekoStorage
+        CFBundleShortVersionString: $(MARKETING_VERSION)
+        CFBundleVersion: $(CURRENT_PROJECT_VERSION)
         UILaunchScreen: {}
         UIRequiresFullScreen: false
         UISupportedInterfaceOrientations:
